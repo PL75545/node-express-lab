@@ -1,0 +1,24 @@
+﻿<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Lab</title>
+</head>
+<body>
+
+    <h3>Dane studenta z API:</h3>
+    <div id="dane">Ładowanie...</div>
+
+    <script>
+        fetch('/api/hello')
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('dane').innerHTML = `
+                        Imię: ${data.imie} <br>
+                        Nazwisko: ${data.nazwisko} <br>
+                        Indeks: ${data.indeks}
+                    `;
+            });
+    </script>
+</body>
+</html>
